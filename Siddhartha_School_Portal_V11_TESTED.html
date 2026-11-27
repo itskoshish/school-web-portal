@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siddhartha School | Student & Teacher Portal</title>
+<style>
+:root{
+  --navy:#102b63;--navy2:#173d83;--blue:#2f6dcc;--pink:#c92d75;
+  --gold:#e4b54a;--ink:#1b2c46;--muted:#708099;--bg:#f3f6fc;
+  --line:#e3eaf4;--white:#fff;--green:#16835a;--shadow:0 10px 30px rgba(22,48,91,.08)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+a{color:inherit;text-decoration:none}
+#appHeader{height:76px;background:linear-gradient(105deg,#0b2454,#173d83 72%,#8e1d5a);color:#fff;display:flex;align-items:center;padding:0 34px;gap:14px;box-shadow:0 4px 18px #102b6320}
+.logo{width:48px;height:48px;border-radius:50%;object-fit:contain;background:white;padding:3px}
+.brand h1{font-family:Georgia,serif;font-size:19px;letter-spacing:.1px}
+.brand p{font-size:11px;color:#dbe6fa;margin-top:4px}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:13px;color:#e6edfb}
+.header-pill{border:1px solid #ffffff45;border-radius:20px;padding:8px 13px}
+main{max-width:1400px;margin:28px auto;padding:0 28px 34px}
+.screen{display:none}.screen.active{display:block}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.btn{border:0;border-radius:10px;padding:12px 17px;font-weight:700;background:linear-gradient(110deg,var(--navy),var(--blue));color:white;box-shadow:0 5px 12px #173f8320}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-light{background:#eaf1ff;color:var(--navy);box-shadow:none}
+.btn-pink{background:linear-gradient(110deg,#a91e60,#d83c87)}
+.btn-small{padding:8px 12px;font-size:12px}
+.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--blue);font-weight:800}
+.muted{color:var(--muted)}
+/* Welcome */
+#welcome{max-width:1120px;margin:22px auto}
+.welcome-layout{display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;border-radius:26px;background:white;box-shadow:0 18px 48px #102b6320}
+.welcome-visual{min-height:580px;padding:42px;color:white;background:#102b63;display:flex;flex-direction:column;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden}
+/* Keep the school photo above the panel background, with readable content above the overlay. */
+.welcome-building-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;border-radius:0;padding:0}
+.welcome-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(9,31,77,.76),rgba(17,57,119,.58));z-index:1;pointer-events:none}
+.welcome-visual > div,.welcome-visual > .address{position:relative;z-index:2}
+.welcome-visual .welcome-building-photo{width:100%;height:100%;object-fit:cover;border-radius:0;padding:0}
+.logo-fallback{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:#102b63;font-weight:900;font-size:11px;flex:0 0 auto}
+.welcome-visual .logo-fallback{width:118px;height:118px;font-size:22px}
+.welcome-visual img{width:118px;height:118px;object-fit:contain;background:#fff;border-radius:50%;padding:7px}
+.welcome-visual h2{font: bold 34px/1.18 Georgia,serif;max-width:460px;margin:22px 0 12px}
+.welcome-visual .motto{font:italic 20px Georgia,serif;color:#ffe5a2}
+.gold-line{width:160px;height:3px;background:var(--gold);margin:20px 0}
+.welcome-visual .address{font-size:14px;color:#e2eafa}
+.welcome-content{padding:54px 48px;display:flex;flex-direction:column;justify-content:center}
+.welcome-content h2{font: bold 29px Georgia,serif;color:var(--navy);margin:10px 0}
+.welcome-content>p{color:var(--muted);line-height:1.6;margin-bottom:24px}
+.role-choice{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.role-card{border:1px solid #c9d9f4;border-radius:16px;padding:24px 16px;text-align:left;background:linear-gradient(145deg,#eaf1ff,#d7e5ff);color:var(--navy);min-height:150px}
+.role-card.teacher{background:linear-gradient(145deg,#fff0f6,#f8d9e8);border-color:#f0bfd6;color:#8f1c56}
+.role-card .big-icon{font-size:34px;display:block;margin-bottom:18px}
+.role-card strong{font-size:17px;display:block}.role-card small{display:block;margin-top:7px;opacity:.78;line-height:1.4}
+/* Login */
+.login-wrap{max-width:520px;margin:35px auto}
+.login-card{padding:36px}
+.login-card h2{font: bold 28px Georgia,serif;color:var(--navy);text-align:center;margin:10px 0}
+.login-card .sub{text-align:center;color:var(--muted);margin-bottom:24px}
+.form-group{margin:15px 0}
+label{display:block;font-weight:700;font-size:13px;color:#344b6e;margin-bottom:7px}
+input,select,textarea{width:100%;border:1px solid #cbd8e9;border-radius:10px;padding:12px 13px;background:#fbfdff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#6e9ce0;box-shadow:0 0 0 3px #dceaff}
+.form-actions{display:flex;gap:10px;margin-top:18px}.form-actions>*{flex:1}
+.notice-box{background:#eef4ff;color:#36547e;padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.5;margin-top:18px}
+.message{padding:11px 13px;border-radius:9px;margin-top:13px;font-size:13px;display:none}
+.message.error{display:block;background:#fff0f0;color:#a52b2b}.message.success{display:block;background:#e9f8ef;color:#176c47}
+/* Portal shell */
+.portal{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{background:linear-gradient(180deg,#102b63,#173d83);color:white;border-radius:19px;padding:22px 14px;position:sticky;top:20px;min-height:690px;box-shadow:var(--shadow)}
+.side-brand{display:flex;align-items:center;gap:10px;padding:0 8px 20px;border-bottom:1px solid #ffffff26}
+.side-brand img{width:40px;height:40px;object-fit:contain;background:white;border-radius:50%;padding:3px}
+.side-brand strong{font: bold 14px Georgia,serif;line-height:1.3}
+.side-label{font-size:10px;letter-spacing:1.7px;color:#aebfe0;padding:22px 10px 9px;font-weight:800}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;padding:12px 13px;border:0;border-radius:10px;background:transparent;color:#dfe8fb;text-align:left;margin:3px 0;font-weight:600;font-size:13px}
+.nav-btn .nav-icon{width:22px;text-align:center;font-size:17px}
+.nav-btn:hover,.nav-btn.active{background:#ffffff20;color:#fff}
+.nav-btn.active{box-shadow:inset 3px 0 var(--gold)}
+.side-bottom{margin-top:34px;border-top:1px solid #ffffff26;padding:15px 8px 0;font-size:11px;color:#c2d0e8;line-height:1.6}
+.portal-main{min-width:0}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.searchbox{max-width:360px;position:relative;flex:1}
+.searchbox input{padding-left:38px;background:#fff}
+.searchbox span{position:absolute;left:13px;top:11px;color:#8494ad}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.icon-circle{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:white;border:1px solid var(--line)}
+.user-chip{display:flex;align-items:center;gap:9px;background:white;padding:6px 12px 6px 6px;border-radius:30px;border:1px solid var(--line);font-size:12px;font-weight:700}
+.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e4edff;color:var(--navy);font-weight:800}
+.page{display:none}.page.active{display:block}
+.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:20px}
+.page-heading h2{font: bold 26px Georgia,serif;color:var(--navy);margin-top:5px}
+.page-heading p{font-size:13px;color:var(--muted);margin-top:6px}
+.hero{background:linear-gradient(112deg,#102b63,#245bb1 70%,#a51f63);border-radius:19px;padding:25px 28px;color:white;position:relative;overflow:hidden;margin-bottom:18px}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:25px solid #ffffff18;border-radius:50%;right:-45px;top:-125px}
+.hero h2{font: bold 25px Georgia,serif;margin:8px 0}
+.hero p{color:#e1eafa;font-size:13px}.hero .hero-tag{font-size:10px;letter-spacing:1.7px;color:#f7d78b;font-weight:800}
+.hero-actions{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1}
+.hero-actions .btn{background:#fff;color:var(--navy);box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
+.stat{padding:18px;border-radius:15px;background:white;border:1px solid var(--line);box-shadow:var(--shadow)}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.stat-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:#eaf1ff}
+.stat strong{display:block;color:var(--navy);font-size:24px;margin:12px 0 3px}
+.stat small{color:var(--muted);font-size:11px}
+.content-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}
+.section-card{padding:20px;margin-bottom:16px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.section-title h3{font-size:15px;color:var(--navy)}
+.section-title small{font-size:11px;color:var(--muted)}
+.list-row{display:flex;gap:12px;padding:13px 0;border-top:1px solid #edf1f7;align-items:flex-start}
+.list-row:first-of-type{border-top:0}
+.list-icon{width:38px;height:38px;border-radius:11px;background:#eaf1ff;display:grid;place-items:center;flex:0 0 38px;font-size:17px}
+.list-row strong{display:block;font-size:13px;color:#263c5c;margin:2px 0 5px}
+.list-row p{font-size:11px;color:var(--muted);line-height:1.5}
+.tag{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800;background:#eaf1ff;color:#285a9d}
+.tag.pink{background:#fff0f6;color:#a52260}.tag.green{background:#e9f8ef;color:#17754d}.tag.gold{background:#fff7e5;color:#91620b}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.quick{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;text-align:left;min-height:112px}
+.quick:hover{border-color:#9bb8e7;box-shadow:0 8px 18px #173f8312}
+.quick span{display:block;font-size:24px;margin-bottom:12px}.quick strong{font-size:12px;color:var(--navy)}
+/* Tables and page details */
+.data-table{width:100%;border-collapse:collapse;font-size:12px}
+.data-table th{text-align:left;color:#64758e;background:#f5f8fd;padding:12px}
+.data-table td{padding:13px 12px;border-bottom:1px solid #edf1f7;color:#344863}
+.data-table tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto}
+.empty-hint{padding:20px;background:#f7f9fd;border-radius:12px;color:var(--muted);font-size:12px;line-height:1.6}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.calendar-grid div{padding:12px 5px;text-align:center;border-radius:9px;background:#f5f8fd;font-size:12px}
+.calendar-grid .day{font-weight:800;color:#6d7d94;background:#fff}
+.calendar-grid .today{background:#173d83;color:white;font-weight:800}
+.profile-row{display:grid;grid-template-columns:180px 1fr;padding:13px 0;border-bottom:1px solid #edf1f7;font-size:13px}
+.profile-row span:first-child{color:var(--muted)}
+footer{text-align:center;color:#8794a8;font-size:11px;padding:28px 10px}
+.toast{position:fixed;right:24px;bottom:24px;background:#142f68;color:white;padding:13px 18px;border-radius:11px;box-shadow:var(--shadow);font-size:13px;z-index:20}
+/* Polished interaction animations: subtle, quick and accessible. */
+.btn,.role-card,.quick,.panel,.stat,.icon-circle,.header-pill,.nav-btn,.list-row,.tag{
+ transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease, filter .2s ease;
+}
+.btn{will-change:transform}
+.role-card{cursor:pointer;position:relative;overflow:hidden}
+.role-card .big-icon{transition:transform .22s ease}
+.panel,.stat,.quick{transform:translateZ(0)}
+.nav-btn .nav-icon{display:inline-block;transition:transform .2s ease}
+/* Hover effects are enabled only on devices that actually have a mouse/trackpad. */
+@media (hover:hover) and (pointer:fine){
+ .btn:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 8px 18px #173f8328}
+ .btn:active{transform:translateY(0) scale(.98)}
+ .role-card:hover{transform:translateY(-5px);box-shadow:0 13px 26px rgba(23,61,131,.15);border-color:#8eaddd}
+ .role-card:hover .big-icon{transform:translateY(-3px) scale(1.08)}
+ .quick:hover{transform:translateY(-4px);border-color:#9bb8e7;box-shadow:0 10px 22px #173f8318}
+ .panel:hover{box-shadow:0 13px 34px rgba(22,48,91,.11)}
+ .stat:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(22,48,91,.13)}
+ .nav-btn:hover{transform:translateX(3px)}
+ .nav-btn:hover .nav-icon{transform:scale(1.12)}
+ .icon-circle:hover,.header-pill:hover{transform:translateY(-2px);background-color:#ffffff18}
+}
+button:focus-visible,a:focus-visible{outline:3px solid #e4b54a;outline-offset:3px}
+/* Touch devices get a small press response instead of hover-only behaviour. */
+@media (hover:none){
+ .btn:active,.role-card:active,.quick:active{transform:scale(.985)}
+ .nav-btn:active{background:#ffffff20}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media(max-width:1050px){main{padding:0 18px}.portal{grid-template-columns:205px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+ #appHeader{padding:0 15px;height:68px}.brand h1{font-size:15px}.header-right{display:none}
+ main{margin:14px auto;padding:0 10px 25px}
+ .welcome-layout{grid-template-columns:1fr}.welcome-visual{min-height:280px;padding:25px}.welcome-visual img{width:76px;height:76px}.welcome-visual h2{font-size:25px;margin:13px 0}.welcome-content{padding:28px 22px}
+ .portal{grid-template-columns:1fr;gap:12px}
+ .sidebar{position:static;min-height:0;padding:10px;border-radius:14px}
+ .side-brand{display:none}.side-label,.side-bottom{display:none}
+ .sidebar nav{display:flex;overflow-x:auto;gap:5px}
+ .nav-btn{width:auto;white-space:nowrap;padding:10px 12px;margin:0;font-size:11px}
+ .nav-btn .nav-icon{font-size:15px}
+ .topbar{margin:5px 0 14px}.searchbox{max-width:none}
+ .content-grid{grid-template-columns:1fr}
+ .quick-grid{grid-template-columns:repeat(2,1fr)}
+ .page-heading h2{font-size:22px}
+}
+@media(max-width:430px){.welcome-visual{min-height:250px;padding:20px}.welcome-visual .logo-fallback{width:76px;height:76px;font-size:17px}.login-card{padding:24px 18px}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:13px}.stat strong{font-size:20px}.role-choice{grid-template-columns:1fr}.role-card{min-height:110px}.hero{padding:20px}.hero h2{font-size:21px}}
+
+/* Extra interactive controls */
+.action-icon,.action-chip,.mini-action{border:0;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.action-icon:hover,.action-chip:hover,.mini-action:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(16,43,99,.14)}
+.action-chip{background:#fff;border-radius:24px;padding:4px 9px;color:var(--ink)}
+.mini-action{background:#edf3ff;color:var(--navy);border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700}
+.stat[data-go]{cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.stat[data-go]:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(16,43,99,.13);border-color:#b9cbed}
+.stat[data-go]:focus-visible,.action-icon:focus-visible,.action-chip:focus-visible,.mini-action:focus-visible{outline:3px solid #e4b54a;outline-offset:3px}
+.dummy-modal-backdrop{position:fixed;inset:0;background:rgba(7,20,48,.48);z-index:1000;display:grid;place-items:center;padding:18px}
+.dummy-modal{width:min(520px,100%);max-height:80vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.25);animation:modalIn .18s ease-out}
+.dummy-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.dummy-modal-head h3{color:var(--navy);font-size:19px}
+.dummy-modal-close{border:0;border-radius:9px;background:#edf3ff;color:var(--navy);padding:8px 11px;font-weight:800;cursor:pointer}
+.dummy-modal-item{padding:12px 0;border-top:1px solid var(--line)}
+.dummy-modal-item strong{display:block;color:var(--navy);font-size:13px;margin-bottom:4px}
+.dummy-modal-item p{font-size:13px;color:var(--muted);line-height:1.5}
+.dummy-modal-empty{color:var(--muted);font-size:13px;padding:16px 0}
+.logout-question{color:var(--ink);font-size:15px;line-height:1.6;margin:8px 0 20px}
+.logout-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.logout-actions button{border:0;border-radius:10px;padding:11px 16px;font-weight:800}
+.logout-cancel{background:#edf3ff;color:var(--navy)}
+.logout-confirm{background:linear-gradient(110deg,var(--navy),var(--blue));color:#fff}
+.logout-confirm:hover,.logout-cancel:hover{filter:brightness(1.05)}
+@keyframes modalIn{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:560px){.mini-action span{display:none}.topbar-right{gap:7px}.mini-action{padding:8px}.dummy-modal{padding:18px}}
+@media(prefers-reduced-motion:reduce){.dummy-modal{animation:none}.action-icon,.action-chip,.mini-action,.stat[data-go]{transition:none}}
+
+
+/* V11: AI workspace components */
+.ai-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.ai-intro{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.ai-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#e9efff,#fce7f1);font-size:22px;flex:0 0 44px}
+.ai-intro h3{font-size:16px;color:var(--navy);margin:2px 0 5px}
+.ai-intro p{font-size:12px;color:var(--muted);line-height:1.5}
+.ai-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fd;border:1px solid #e4eaf4;border-radius:12px;padding:16px;min-height:100px;color:#263c5c;font-size:13px;line-height:1.65;margin-top:14px}
+.ai-output:empty:before{content:'Your AI response will appear here.';color:#8794a8}
+.ai-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.ai-actions button{flex:0 0 auto}
+.ai-note{font-size:11px;color:var(--muted);line-height:1.55;margin-top:12px}
+.admin-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;align-items:start}
+.admin-side{background:linear-gradient(180deg,#102b63,#173d83);color:#fff;border-radius:19px;padding:22px 14px;min-height:650px}
+.admin-side nav{display:grid;gap:5px;margin-top:16px}
+.admin-side button{border:0;border-radius:10px;background:transparent;color:#e2eafa;text-align:left;padding:12px;font-weight:700}
+.admin-side button:hover,.admin-side button.active{background:#ffffff20}
+.admin-content{min-width:0}
+.admin-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0}
+.admin-tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}
+.admin-tile strong{display:block;color:var(--navy);font-size:14px;margin:8px 0 5px}
+.admin-tile p{font-size:11px;color:var(--muted);line-height:1.5}
+@media(max-width:760px){.admin-layout{grid-template-columns:1fr}.admin-side{min-height:0;padding:12px}.admin-side nav{display:flex;overflow-x:auto}.admin-side button{white-space:nowrap}.admin-tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.admin-tiles{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header id="appHeader">
+ <img class="logo" src="https://www.sebs.edu.np/assets/siddhartha-logo-e7qedEe-.png" alt="Siddhartha School logo">
+ <div class="brand"><h1>Siddhartha English Boarding Secondary School</h1><p>Education for All Round Development</p></div>
+ <div class="header-right"><span class="header-pill">Firebase-connected V11 · AI Logic</span><span>Firebase Authentication + Firestore</span></div>
+</header>
+
+<main>
+<section id="welcome" class="screen active">
+ <div class="welcome-layout">
+  <div class="welcome-visual">
+   <img class="welcome-building-photo" src="https://www.sebs.edu.np/assets/main-building-2s4-onyr.jpg" alt="Siddhartha English Boarding Secondary School main building" loading="eager" onerror="this.hidden=true">
+   <div>
+    <img src="https://www.sebs.edu.np/assets/siddhartha-logo-e7qedEe-.png" alt="School emblem">
+    <div class="gold-line"></div>
+    <h2>Learning today.<br>Leading tomorrow.</h2>
+    <p class="motto">Education for All Round Development</p>
+   </div>
+   <p class="address">📍 Tilottama-4, Rupandehi, Nepal<br><br>One school community. One connected experience.</p>
+  </div>
+  <div class="welcome-content">
+   <span class="eyebrow">Welcome to the school portal</span>
+   <h2>A smarter way to stay connected.</h2>
+   <p>Access school notices, homework, timetable, attendance, results and important information from one place.</p>
+   <strong style="color:#28466f;margin-bottom:12px">Choose how you want to continue</strong>
+   <div class="role-choice">
+    <button class="role-card" onclick="showScreen('studentLogin')"><span class="big-icon">🎓</span><strong>Student</strong><small>View class notices and homework</small></button>
+    <button class="role-card teacher" onclick="showScreen('teacherLogin')"><span class="big-icon">👩‍🏫</span><strong>Teacher</strong><small>Publish class notices and homework</small></button>
+    <button class="role-card" style="grid-column:1/-1;background:linear-gradient(145deg,#fff8e7,#ffedc4);border-color:#ead39a;color:#76520c;min-height:90px" onclick="showScreen('adminLogin')"><span class="big-icon">🛡️</span><strong>Administrator</strong><small>Authorized school administration access</small></button>
+   </div>
+   <div class="notice-box">🔒 Secure sign-in uses Firebase Authentication. Your role and class details are checked from the school portal database.</div>
+  </div>
+ </div>
+</section>
+
+<section id="studentLogin" class="screen login-wrap">
+ <div class="panel login-card">
+  <div style="text-align:center;font-size:38px">🎓</div><span class="eyebrow" style="display:block;text-align:center">Student access</span>
+  <h2>Welcome back</h2><p class="sub">Sign in with your registered school account</p>
+  <form id="studentForm">
+   <div class="form-group"><label for="studentEmail">Email address</label><input id="studentEmail" type="email" placeholder="Enter your email" autocomplete="username" required></div>
+   <div class="form-group"><label for="studentPassword">Password</label><input id="studentPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+   <div id="loginMessage" class="message" role="status"></div>
+   <div class="form-actions"><button class="btn" type="submit">Sign in →</button><button class="btn btn-light" type="button" onclick="showScreen('welcome')">Back</button></div>
+  </form><div class="notice-box">Your student profile must be created by an authorized administrator in Firestore before you can enter.</div>
+ </div>
+</section>
+<section id="teacherLogin" class="screen login-wrap">
+ <div class="panel login-card"><div style="text-align:center;font-size:38px">👩‍🏫</div><span class="eyebrow" style="display:block;text-align:center">Teacher access</span>
+  <h2>Teacher sign in</h2><p class="sub">Use your registered teacher account</p>
+  <form id="teacherForm">
+   <div class="form-group"><label for="teacherEmail">Email address</label><input id="teacherEmail" type="email" placeholder="Enter your email" autocomplete="username" required></div>
+   <div class="form-group"><label for="teacherPassword">Password</label><input id="teacherPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+   <div id="teacherMessage" class="message" role="status"></div>
+   <div class="form-actions"><button class="btn btn-pink" type="submit">Sign in →</button><button class="btn btn-light" type="button" onclick="showScreen('welcome')">Back</button></div>
+  </form><div class="notice-box">Your role and assigned classes are loaded from your Firestore profile. The demo teacher is assigned to Class 7-C only.</div>
+ </div>
+</section>
+<section id="adminLogin" class="screen login-wrap">
+ <div class="panel login-card"><div style="text-align:center;font-size:38px">🛡️</div><span class="eyebrow" style="display:block;text-align:center">Administration</span>
+  <h2>Administrator sign in</h2><p class="sub">Authorized account only</p>
+  <form id="adminForm">
+   <div class="form-group"><label for="adminEmail">Email address</label><input id="adminEmail" type="email" placeholder="Enter administrator email" autocomplete="username" required></div>
+   <div class="form-group"><label for="adminPassword">Password</label><input id="adminPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+   <div id="adminMessage" class="message" role="status"></div>
+   <div class="form-actions"><button class="btn" type="submit">Sign in →</button><button class="btn btn-light" type="button" onclick="showScreen('welcome')">Back</button></div>
+  </form><div class="notice-box">Administrator access is granted only when the signed-in account has role = admin in its Firestore profile.</div>
+ </div>
+</section>
+<section id="adminPortal" class="screen">
+ <div class="admin-layout">
+  <aside class="admin-side"><div style="font: bold 18px Georgia,serif;padding:4px 8px 15px;border-bottom:1px solid #ffffff30">🛡️ School Admin</div><nav><button class="active" type="button" onclick="openAdminPage('adminOverview',this)">⌂ Overview</button><button type="button" onclick="openAdminPage('adminAI',this)">✨ AI planning helper</button><button type="button" onclick="openAdminPage('adminBroadcast',this)">📢 School-wide notice</button><button type="button" onclick="openAdminPage('adminDataPlan',this)">🗂️ Data structure</button><button type="button" onclick="adminLogout()">↪ Log out</button></nav><p style="font-size:11px;color:#c2d0e8;line-height:1.5;margin:25px 8px 0">Administrator workspace · V11</p></aside>
+  <div class="admin-content">
+   <div class="page active" id="adminOverview"><div class="hero"><span class="hero-tag">SCHOOL MANAGEMENT · V11</span><h2 id="adminWelcome">Welcome, Admin</h2><p>One place to plan and manage the school's digital workspace.</p></div>
+    <div class="admin-tiles"><div class="admin-tile"><span>🎓</span><strong>Student records</strong><p>Planned module. No student records are edited in this V11 milestone.</p></div><div class="admin-tile"><span>👩‍🏫</span><strong>Teacher directory</strong><p>Planned module for authorized staff information and assignments.</p></div><div class="admin-tile"><span>🏫</span><strong>Classes & subjects</strong><p>Plan class sections, subjects, and class-teacher assignments.</p></div><div class="admin-tile"><span>📊</span><strong>Attendance & results</strong><p>Future modules require verified records and strict role permissions.</p></div><div class="admin-tile"><span>📢</span><strong>Notices & homework</strong><p>Teachers can publish to assigned classes; administrators can send school-wide notices.</p></div><div class="admin-tile"><span>✨</span><strong>AI planning helper</strong><p>Ask for help planning schemas, workflows, and reports without sending personal records.</p></div></div>
+    <div class="notice-box">Important: this is a development workspace, not yet a complete school management system. No bulk student/teacher management or result editing has been enabled in V11.</div>
+   </div>
+   <div class="page" id="adminAI"><div class="page-heading"><div><span class="eyebrow">Administrator tools</span><h2>AI planning helper</h2><p>Plan database structures, safe workflows, and aggregate reports.</p></div></div><div class="ai-panel"><div class="ai-intro"><div class="ai-mark">✨</div><div><h3>School administration assistant</h3><p>Ask for help with a data schema, role permissions, or a report outline. Use fictional examples or totals only.</p></div></div><label for="adminAIPrompt">Your request</label><textarea id="adminAIPrompt" rows="4" maxlength="1200" placeholder="Example: Suggest a Firestore structure for class sections and subject assignments."></textarea><div class="ai-actions"><button class="btn" id="adminAIButton" type="button">Ask AI</button><button class="btn btn-light" type="button" onclick="fillAIPrompt('adminAIPrompt','Suggest a secure Firestore structure for classes, sections, subjects and class-teacher assignments.')">Example prompt</button></div><div class="ai-output" id="adminAIOutput" aria-live="polite"></div><p class="ai-note">Do not enter student names, phone numbers, dates of birth, marks linked to names, passwords, or other private records.</p></div></div>
+   <div class="page" id="adminBroadcast"><div class="page-heading"><div><span class="eyebrow">School communication</span><h2>Send a notice to every class</h2><p>Publish one official notice that appears on all student dashboards.</p></div></div><div class="panel section-card"><form id="adminBroadcastForm"><div class="form-group"><label for="adminBroadcastTitle">Notice title</label><input id="adminBroadcastTitle" maxlength="90" placeholder="e.g. School holiday announcement" required></div><div class="form-group"><label for="adminBroadcastMessage">Notice details</label><textarea id="adminBroadcastMessage" rows="5" maxlength="1000" placeholder="Write the official school notice..." required></textarea></div><div class="notice-box">This will be visible to every student account with a valid class and section. Check the wording before publishing. Do not include private student information.</div><button class="btn btn-pink" type="submit" id="adminBroadcastButton">Publish to all classes</button></form><div id="adminBroadcastStatus" class="message" role="status" aria-live="polite"></div></div></div>
+   <div class="page" id="adminDataPlan"><div class="page-heading"><div><span class="eyebrow">Database planning</span><h2>Data structure checklist</h2><p>Recommended collections to design before real data entry.</p></div></div><div class="panel section-card"><div class="list-row"><div class="list-icon">👤</div><div><strong>users</strong><p>Login profile, role, and minimum profile fields. Restrict each user to permitted records.</p></div></div><div class="list-row"><div class="list-icon">🏫</div><div><strong>classes and subjects</strong><p>Academic year, class, section, subject and teacher allocation.</p></div></div><div class="list-row"><div class="list-icon">📅</div><div><strong>attendance</strong><p>Student reference, class, date, status, and staff member who recorded it.</p></div></div><div class="list-row"><div class="list-icon">📊</div><div><strong>exams and results</strong><p>Exam, subject, full marks, pass marks, marks, grade rules, and audit metadata.</p></div></div><div class="list-row"><div class="list-icon">📢</div><div><strong>posts</strong><p>Existing V10 collection for class-targeted notices and homework.</p></div></div><div class="notice-box">This is a planning checklist only. Confirm the school's requirements and Firestore Security Rules before creating collections or importing real student information.</div></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="studentPortal" class="screen">
+ <div class="portal">
+  <aside class="sidebar">
+   <div class="side-brand"><img src="https://www.sebs.edu.np/assets/siddhartha-logo-e7qedEe-.png" alt=""><strong>Siddhartha<br>Student Portal</strong></div>
+   <div class="side-label">MAIN MENU</div>
+   <nav>
+    <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span>Dashboard</button>
+    <button class="nav-btn" data-page="notices"><span class="nav-icon">📢</span>Notices</button>
+    <button class="nav-btn" data-page="homework"><span class="nav-icon">📚</span>Homework</button>
+    <button class="nav-btn" data-page="timetable"><span class="nav-icon">🗓️</span>Timetable</button>
+    <button class="nav-btn" data-page="attendance"><span class="nav-icon">📅</span>Attendance</button>
+    <button class="nav-btn" data-page="results"><span class="nav-icon">📊</span>Results</button>
+    <button class="nav-btn" data-page="calendar"><span class="nav-icon">🗓</span>Calendar</button>
+    <button class="nav-btn" data-page="schoolinfo"><span class="nav-icon">🏫</span>School info</button>
+    <button class="nav-btn" data-page="profile"><span class="nav-icon">👤</span>My profile</button>
+    <button class="nav-btn" data-page="ai"><span class="nav-icon">✨</span>AI tutor</button>
+    <button class="nav-btn" onclick="logout()"><span class="nav-icon">↪</span>Log out</button>
+   </nav>
+   <div class="side-bottom">Siddhartha English Boarding Secondary School<br>Student portal · V10</div>
+  </aside>
+  <div class="portal-main">
+   <div class="topbar">
+    <div class="searchbox"><span>⌕</span><input id="portalSearch" placeholder="Search this dummy portal..."></div>
+    <div class="topbar-right"><button class="icon-circle action-icon" type="button" data-action="notifications" aria-label="Open notifications" title="Notifications">🔔</button><button class="user-chip action-chip" type="button" data-action="student-profile" title="Open my profile"><span class="avatar" id="userInitial">S</span><span id="userChipName">Student</span></button><button class="mini-action" type="button" data-action="print" title="Print current page">🖨️ <span>Print</span></button></div>
+   </div>
+
+   <div class="page active" id="page-home">
+    <div class="hero"><span class="hero-tag">STUDENT PORTAL · SIDDHARTHA SCHOOL</span><h2 id="helloName">Good day, Student!</h2><p id="helloDetails">Class 7 · Section C</p><div class="hero-actions"><button class="btn" onclick="openPage('notices')">View latest notices</button><button class="btn" onclick="openPage('homework')">Check homework</button></div></div>
+    <div class="stats">
+     <div class="stat"><div class="stat-top">Class <span class="stat-icon">🎓</span></div><strong>7</strong><small>Current grade · Dummy</small></div>
+     <div class="stat"><div class="stat-top">Section <span class="stat-icon">🏫</span></div><strong>C</strong><small>Class section</small></div>
+     <div class="stat"><div class="stat-top">Attendance <span class="stat-icon">📅</span></div><strong>94%</strong><small>Illustrative sample</small></div>
+     <div class="stat"><div class="stat-top">Pending work <span class="stat-icon">📚</span></div><strong>03</strong><small>Sample homework tasks</small></div>
+    </div>
+    <div class="content-grid">
+     <div>
+      <div class="panel section-card"><div class="section-title"><h3>Latest school notices</h3><button class="btn btn-light btn-small" onclick="openPage('notices')">View all</button></div>
+       <div class="list-row"><div class="list-icon">📢</div><div><strong>Welcome to the school portal dummy</strong><p>Explore the sample student services and portal layout.</p><span class="tag">General notice</span></div></div>
+       <div class="list-row"><div class="list-icon">📘</div><div><strong>Classroom learning reminder</strong><p>Bring your textbooks and notebooks according to the timetable.</p><span class="tag gold">Reminder</span></div></div>
+       <div class="list-row"><div class="list-icon">🏆</div><div><strong>Co-curricular activities</strong><p>Sample announcement for school activities and participation.</p><span class="tag pink">Activities</span></div></div>
+       <div id="dashboardPublishedNotices"></div>
+      </div>
+      <div class="panel section-card"><div class="section-title"><h3>Quick access</h3><small>Choose a service</small></div><div class="quick-grid">
+       <button class="quick" onclick="openPage('homework')"><span>📚</span><strong>Homework</strong></button>
+       <button class="quick" onclick="openPage('timetable')"><span>🗓️</span><strong>Timetable</strong></button>
+       <button class="quick" onclick="openPage('results')"><span>📊</span><strong>Results</strong></button>
+       <button class="quick" onclick="openPage('attendance')"><span>📅</span><strong>Attendance</strong></button>
+       <button class="quick" onclick="openPage('calendar')"><span>🗓</span><strong>Calendar</strong></button>
+       <button class="quick" onclick="openPage('schoolinfo')"><span>🏫</span><strong>School info</strong></button>
+      </div></div>
+     </div>
+     <div>
+      <div class="panel section-card"><div class="section-title"><h3>Upcoming reminders</h3><small>Sample</small></div>
+       <div class="list-row"><div class="list-icon">📝</div><div><strong>Review class notes</strong><p>Keep your classwork updated.</p><span class="tag gold">Study reminder</span></div></div>
+       <div class="list-row"><div class="list-icon">🎒</div><div><strong>Prepare school bag</strong><p>Check tomorrow's subject list.</p><span class="tag green">Personal reminder</span></div></div>
+      </div>
+      <div class="panel section-card"><div class="section-title"><h3>School motto</h3></div><p style="font:italic 20px Georgia;color:var(--navy);line-height:1.5">“Education for All Round Development”</p><p class="muted" style="font-size:12px;margin-top:10px">Together for a brighter future.</p></div>
+     </div>
+    </div>
+   </div>
+
+   <div class="page" id="page-notices">
+    <div class="page-heading"><div><span class="eyebrow">Stay informed</span><h2>School notices</h2><p>Announcements and important updates from school.</p></div><span class="tag">3 sample notices</span></div>
+    <div class="panel section-card">
+     <div class="list-row"><div class="list-icon">📢</div><div><strong>Student portal dummy</strong><p>This website is a sample interface prepared for dummy. Information shown here is illustrative.</p><span class="tag">General</span></div></div>
+     <div class="list-row"><div class="list-icon">📘</div><div><strong>Bring required learning materials</strong><p>Students should check their timetable and bring the required books and notebooks.</p><span class="tag gold">Reminder</span></div></div>
+     <div class="list-row"><div class="list-icon">🏆</div><div><strong>Co-curricular participation</strong><p>Students are encouraged to participate in school activities and events.</p><span class="tag pink">Activities</span></div></div>
+     <div id="publishedNotices"></div>
+    </div>
+   </div>
+
+   <div class="page" id="page-homework">
+    <div class="page-heading"><div><span class="eyebrow">Learning tasks</span><h2>Homework & assignments</h2><p>Homework published for your own class will appear here.</p></div><span class="tag gold">Dummy content</span></div>
+    <div class="panel section-card"><div class="table-wrap"><table class="data-table"><thead><tr><th>Subject</th><th>Assignment</th><th>Due date</th><th>Status</th></tr></thead><tbody>
+     <tr><td>Mathematics</td><td>Complete exercise questions in your notebook.</td><td>Sunday</td><td><span class="tag pink">Pending</span></td></tr>
+     <tr><td>Science</td><td>Write short notes on the assigned lesson.</td><td>Monday</td><td><span class="tag pink">Pending</span></td></tr>
+     <tr><td>English</td><td>Read the passage and answer the questions.</td><td>Tuesday</td><td><span class="tag green">Submitted</span></td></tr>
+     <tr><td>Computer</td><td>Revise the current chapter.</td><td>Wednesday</td><td><span class="tag gold">In progress</span></td></tr>
+    </tbody></table></div><p class="muted" style="font-size:11px;margin-top:13px">All subjects, tasks and due dates above are fictional dummy data.</p>
+     <div class="section-title" style="margin-top:22px"><h3>Homework published by your teachers</h3><small>Your class only</small></div><div id="publishedHomework"></div>
+    </div>
+   </div>
+
+   <div class="page" id="page-timetable">
+    <div class="page-heading"><div><span class="eyebrow">Plan your day</span><h2>Class timetable</h2><p>Illustrative weekly timetable · Class 7, Section C.</p></div><span class="tag">Sample schedule</span></div>
+    <div class="panel section-card"><div class="table-wrap"><table class="data-table"><thead><tr><th>Period</th><th>Time</th><th>Sunday</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th></tr></thead><tbody>
+     <tr><td>1</td><td>9:00–9:45</td><td>English</td><td>Math</td><td>Science</td><td>Nepali</td><td>Computer</td></tr>
+     <tr><td>2</td><td>9:45–10:30</td><td>Math</td><td>Science</td><td>English</td><td>Social</td><td>Math</td></tr>
+     <tr><td>3</td><td>10:30–11:15</td><td>Science</td><td>Nepali</td><td>Math</td><td>English</td><td>Social</td></tr>
+     <tr><td>4</td><td>11:30–12:15</td><td>Social</td><td>Computer</td><td>Nepali</td><td>Math</td><td>Science</td></tr>
+     <tr><td>5</td><td>12:15–1:00</td><td>Computer</td><td>English</td><td>Social</td><td>Science</td><td>Nepali</td></tr>
+    </tbody></table></div></div>
+   </div>
+
+   <div class="page" id="page-attendance">
+    <div class="page-heading"><div><span class="eyebrow">Your school record</span><h2>Attendance overview</h2><p>Example attendance summary for the student portal.</p></div><span class="tag green">Illustrative</span></div>
+    <div class="stats"><div class="stat"><div class="stat-top">Present days</div><strong>47</strong><small>Sample count</small></div><div class="stat"><div class="stat-top">Absent days</div><strong>03</strong><small>Sample count</small></div><div class="stat"><div class="stat-top">Late arrivals</div><strong>02</strong><small>Sample count</small></div><div class="stat"><div class="stat-top">Attendance rate</div><strong>94%</strong><small>Sample calculation</small></div></div>
+    <div class="panel section-card"><h3 style="font-size:15px;color:var(--navy);margin-bottom:10px">Attendance information</h3><p class="muted" style="font-size:13px;line-height:1.7">In a real version, attendance would be entered by authorized school staff and shown here after verification. The figures on this page are dummy data for the prototype.</p></div>
+   </div>
+
+   <div class="page" id="page-results">
+    <div class="page-heading"><div><span class="eyebrow">Academic progress</span><h2>Results & progress</h2><p>Sample marks table for interface dummy only.</p></div><span class="tag gold">Not official</span></div>
+    <div class="panel section-card"><div class="table-wrap"><table class="data-table"><thead><tr><th>Subject</th><th>Full marks</th><th>Sample marks</th><th>Remarks</th></tr></thead><tbody>
+     <tr><td>English</td><td>100</td><td>82</td><td><span class="tag green">Good</span></td></tr><tr><td>Mathematics</td><td>100</td><td>76</td><td><span class="tag green">Good</span></td></tr><tr><td>Science</td><td>100</td><td>79</td><td><span class="tag">Very good</span></td></tr><tr><td>Nepali</td><td>100</td><td>73</td><td><span class="tag">Satisfactory</span></td></tr><tr><td>Computer</td><td>100</td><td>88</td><td><span class="tag green">Very good</span></td></tr>
+    </tbody></table></div><p class="muted" style="font-size:11px;margin-top:13px">These are invented sample marks, not actual student results.</p></div>
+   </div>
+
+   <div class="page" id="page-calendar">
+    <div class="page-heading"><div><span class="eyebrow">Important dates</span><h2>School calendar</h2><p>Example monthly calendar display.</p></div><span class="tag">Dummy calendar</span></div>
+    <div class="panel section-card"><div class="section-title"><h3>November · Sample month</h3><small>Illustrative dates</small></div><div class="calendar-grid">
+     <div class="day">Sun</div><div class="day">Mon</div><div class="day">Tue</div><div class="day">Wed</div><div class="day">Thu</div><div class="day">Fri</div><div class="day">Sat</div>
+     <div></div><div></div><div></div><div></div><div></div><div></div><div>1</div>
+     <div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div>
+     <div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div>
+     <div>16</div><div>17</div><div>18</div><div>19</div><div>20</div><div>21</div><div class="today">22</div>
+     <div>23</div><div>24</div><div>25</div><div>26</div><div>27</div><div>28</div><div>29</div>
+     <div>30</div>
+    </div></div>
+   </div>
+
+   <div class="page" id="page-schoolinfo">
+    <div class="page-heading"><div><span class="eyebrow">About the institution</span><h2>School information</h2><p>Basic information displayed in this prototype.</p></div></div>
+    <div class="panel section-card"><div class="list-row"><div class="list-icon">🏫</div><div><strong>Siddhartha English Boarding Secondary School</strong><p>Tilottama-4, Rupandehi, Nepal</p></div></div><div class="list-row"><div class="list-icon">🎯</div><div><strong>School motto</strong><p>Education for All Round Development</p></div></div><div class="list-row"><div class="list-icon">🌱</div><div><strong>Our shared goal</strong><p>Together for a brighter future through learning, service and community.</p></div></div><div class="notice-box">School contact details, official policies and verified information should be added by authorized school staff before public launch.</div></div>
+   </div>
+
+   <div class="page" id="page-profile">
+    <div class="page-heading"><div><span class="eyebrow">Account information</span><h2>My profile</h2><p>Dummy student details associated with this login.</p></div></div>
+    <div class="panel section-card"><div class="profile-row"><span>Full name</span><strong id="profileName">Student</strong></div><div class="profile-row"><span>Roll number</span><strong id="profileRoll">—</strong></div><div class="profile-row"><span>Class</span><strong id="profileClass">—</strong></div><div class="profile-row"><span>Section</span><strong id="profileSection">—</strong></div><div class="profile-row"><span>Account type</span><strong>Firebase student account</strong></div><div class="notice-box">Profile details are loaded from the school's Firestore users collection.</div></div>
+   </div>
+
+   <div class="page" id="page-ai"><div class="page-heading"><div><span class="eyebrow">Learning support</span><h2>AI study tutor</h2><p>Ask for clear explanations, examples, and practice questions.</p></div><span class="tag">Firebase AI Logic</span></div><div class="ai-panel"><div class="ai-intro"><div class="ai-mark">🎓</div><div><h3>Your class-level learning assistant</h3><p>Try asking about a school topic. Ask it to explain step by step or create a short practice quiz.</p></div></div><label for="studentAIPrompt">What would you like help with?</label><textarea id="studentAIPrompt" rows="4" maxlength="1200" placeholder="Example: Explain photosynthesis in simple words with an example."></textarea><div class="ai-actions"><button class="btn" id="studentAIButton" type="button">Ask my tutor</button><button class="btn btn-light" type="button" onclick="fillAIPrompt('studentAIPrompt','Explain photosynthesis in simple words, then give me three practice questions.')">Try example</button></div><div class="ai-output" id="studentAIOutput" aria-live="polite"></div><p class="ai-note">Use AI as a study helper, not as a replacement for your teacher or textbook. Do not enter passwords, phone numbers, or private information.</p></div></div>
+
+  </div>
+ </div>
+</section>
+
+<section id="teacherPortal" class="screen">
+ <div class="portal">
+  <aside class="sidebar">
+   <div class="side-brand"><img src="https://www.sebs.edu.np/assets/siddhartha-logo-e7qedEe-.png" alt=""><strong>Siddhartha<br>Teacher Preview</strong></div>
+   <div class="side-label">TEACHER MENU</div>
+   <nav>
+    <button class="nav-btn active" data-teacher-page="teacherHome"><span class="nav-icon">⌂</span>Overview</button>
+    <button class="nav-btn" data-teacher-page="teacherNotices"><span class="nav-icon">📢</span>Notices</button>
+    <button class="nav-btn" data-teacher-page="teacherHomework"><span class="nav-icon">📚</span>Publish homework</button>
+    <button class="nav-btn" data-teacher-page="teacherPublished"><span class="nav-icon">🗂️</span>My published posts</button>
+    <button class="nav-btn" data-teacher-page="teacherClasses"><span class="nav-icon">🏫</span>My classes</button>
+    <button class="nav-btn" data-teacher-page="teacherTimetable"><span class="nav-icon">🗓️</span>Timetable</button>
+    <button class="nav-btn" data-teacher-page="teacherProfile"><span class="nav-icon">👤</span>Profile</button>
+    <button class="nav-btn" data-teacher-page="teacherAI"><span class="nav-icon">✨</span>AI assistant</button>
+    <button class="nav-btn" data-teacher-page="teacherSchoolInfo"><span class="nav-icon">🏫</span>School info</button>
+    <button class="nav-btn" onclick="teacherLogout()"><span class="nav-icon">↪</span>Log out</button>
+   </nav>
+   <div class="side-bottom">Teacher workspace · Firebase connected</div>
+  </aside>
+  <div class="portal-main">
+   <div class="topbar"><div class="searchbox"><span>⌕</span><input id="teacherSearch" placeholder="Search teacher sections..."></div><div class="topbar-right"><button class="icon-circle action-icon" type="button" data-action="notifications" aria-label="Open notifications" title="Notifications">🔔</button><button class="user-chip action-chip" type="button" data-action="teacher-profile" title="Open profile"><span class="avatar">T</span><span id="teacherChipName">Teacher</span></button><button class="mini-action" type="button" data-action="print" title="Print current page">🖨️ <span>Print</span></button></div></div>
+   <div class="page active" id="teacherHome"><div class="hero"><span class="hero-tag">TEACHER PREVIEW</span><h2 id="teacherHello">Welcome, Teacher</h2><p id="teacherDetails">Subject · Class</p></div><div class="stats"><div class="stat"><div class="stat-top">Assigned classes</div><strong>01</strong><small>From Firestore profile</small></div><div class="stat"><div class="stat-top">Sample homework</div><strong>04</strong><small>Example items</small></div><div class="stat"><div class="stat-top">Notices</div><strong>03</strong><small>Sample items</small></div><div class="stat"><div class="stat-top">Workspace</div><strong>Dummy</strong><small>No live permissions</small></div></div><div class="panel section-card"><div class="section-title"><h3>Quick actions</h3><small>Open a workspace</small></div><div class="quick-grid"><button class="quick" onclick="openTeacherPage('teacherNotices')"><span>📢</span><strong>Publish notice</strong></button><button class="quick" onclick="openTeacherPage('teacherHomework')"><span>📚</span><strong>Assign homework</strong></button><button class="quick" onclick="openTeacherPage('teacherPublished')"><span>🗂️</span><strong>My posts</strong></button><button class="quick" onclick="openTeacherPage('teacherClasses')"><span>🏫</span><strong>My classes</strong></button><button class="quick" onclick="openTeacherPage('teacherTimetable')"><span>🗓️</span><strong>Timetable</strong></button><button class="quick" onclick="openTeacherPage('teacherProfile')"><span>👤</span><strong>My profile</strong></button></div></div><div class="panel section-card"><h3 style="color:var(--navy);font-size:15px;margin-bottom:12px">Teacher workspace</h3><p class="muted" style="font-size:13px;line-height:1.7">This preview illustrates where teachers might review class information, prepare homework and view school notices. Real access must be approved and configured by school administration.</p></div></div>
+   <div class="page" id="teacherNotices"><div class="page-heading"><div><span class="eyebrow">School communication</span><h2>Publish a notice</h2><p>Notices you publish will appear in the selected class's student dashboards.</p></div></div>
+    <div class="panel section-card">
+     <form id="noticeForm">
+      <div class="form-group"><label for="noticeTitle">Notice title</label><input id="noticeTitle" maxlength="90" placeholder="e.g. Bring your Mathematics copy" required></div>
+      <div class="form-group"><label for="noticeMessage">Notice details</label><textarea id="noticeMessage" rows="4" maxlength="600" placeholder="Write the notice here..." required></textarea></div>
+      <div class="form-group"><label for="noticeTarget">Send to</label><select id="noticeTarget" required><option value="">Choose a class</option></select></div>
+      <button class="btn btn-pink" type="submit">Publish notice</button>
+     </form>
+     <div class="notice-box">Dummy rule: teachers can publish only to the classes listed in their TEACHERS assignments. These sample class assignments are fictional and must be replaced with verified school details.</div>
+    </div>
+   </div>
+   <div class="page" id="teacherHomework"><div class="page-heading"><div><span class="eyebrow">Class learning</span><h2>Publish homework</h2><p>Choose one of your assigned classes to publish homework.</p></div></div>
+    <div class="panel section-card">
+     <form id="homeworkForm">
+      <div class="form-group"><label for="homeworkTitle">Homework title</label><input id="homeworkTitle" maxlength="90" placeholder="e.g. Exercise 5.2" required></div>
+      <div class="form-group"><label for="homeworkInstructions">Instructions</label><textarea id="homeworkInstructions" rows="4" maxlength="600" placeholder="Write what students should complete..." required></textarea></div>
+      <div class="form-group"><label for="homeworkDue">Due date <span class="muted">(optional)</span></label><input id="homeworkDue" type="date"><small class="muted">Leave this blank if there is no deadline.</small></div>
+      <div class="form-group"><label for="homeworkTarget">Publish to class</label><select id="homeworkTarget" required><option value="">Choose a class</option></select><small class="muted">Only students in the selected class will see this homework.</small></div>
+      <button class="btn" type="submit">Publish homework</button>
+     </form>
+     <div class="notice-box">Published homework is shared with every dummy student account in the assigned class when using this same browser profile. Homework and notices are stored in Firestore and can sync across signed-in devices.</div>
+    </div>
+   </div>
+   <div class="page" id="teacherPublished"><div class="page-heading"><div><span class="eyebrow">Your activity</span><h2>My published posts</h2><p>Notices and homework published from this teacher account.</p></div></div>
+    <div class="panel section-card"><div class="section-title"><h3>Published homework</h3><small>Saved in this browser</small></div><div id="teacherPublishedHomework"></div>
+     <div class="section-title" style="margin-top:22px"><h3>Published notices</h3><small>Saved in this browser</small></div><div id="teacherPublishedNotices"></div>
+    </div>
+   </div>
+   <div class="page" id="teacherClasses"><div class="page-heading"><div><span class="eyebrow">Teaching allocation</span><h2>My classes</h2><p>Teaching allocation saved in your Firestore profile.</p></div></div><div class="panel section-card"><div class="profile-row"><span>Teacher</span><strong id="teacherProfileName">—</strong></div><div class="profile-row"><span>Teacher ID</span><strong id="teacherProfileId">—</strong></div><div class="profile-row"><span>Subject</span><strong id="teacherProfileSubject">—</strong></div><div class="profile-row"><span>Class / section</span><strong id="teacherProfileClass">—</strong></div><div class="profile-row"><span>Class teacher?</span><strong id="teacherProfileClassTeacher">—</strong></div></div></div>
+   <div class="page" id="teacherTimetable"><div class="page-heading"><div><span class="eyebrow">Teaching schedule</span><h2>My timetable</h2><p>Sample timetable layout; confirm the official school timetable before use.</p></div></div><div class="panel section-card"><div class="table-wrap"><table class="data-table"><thead><tr><th>Period</th><th>Time</th><th>Sunday</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th></tr></thead><tbody><tr><td>1</td><td>9:00–9:45</td><td>Math</td><td>Math</td><td>Science</td><td>Nepali</td><td>Computer</td></tr><tr><td>2</td><td>9:45–10:30</td><td>Math</td><td>Science</td><td>English</td><td>Social</td><td>Math</td></tr><tr><td>3</td><td>10:30–11:15</td><td>Science</td><td>Nepali</td><td>Math</td><td>English</td><td>Social</td></tr><tr><td>4</td><td>11:30–12:15</td><td>Social</td><td>Computer</td><td>Nepali</td><td>Math</td><td>Science</td></tr></tbody></table></div><p class="muted" style="font-size:11px;margin-top:12px">Sample timetable only. Replace with the school's verified schedule.</p></div></div>
+   <div class="page" id="teacherProfile"><div class="page-heading"><div><span class="eyebrow">Account information</span><h2>My profile</h2><p>Teacher details configured in the dummy code.</p></div></div><div class="panel section-card"><div class="profile-row"><span>Name</span><strong id="teacherProfileName2">—</strong></div><div class="profile-row"><span>Subject</span><strong id="teacherProfileSubject2">—</strong></div><div class="profile-row"><span>Assigned classes</span><strong id="teacherProfileClass2">—</strong></div><div class="profile-row"><span>Class teacher</span><strong id="teacherProfileClassTeacher2">—</strong></div><div class="notice-box">Teacher details and assigned classes are loaded from the Firestore users collection.</div></div></div>
+   <div class="page" id="teacherSchoolInfo"><div class="page-heading"><div><span class="eyebrow">Institution details</span><h2>School information</h2><p>Basic school information in this prototype.</p></div></div><div class="panel section-card"><div class="list-row"><div class="list-icon">🏫</div><div><strong>Siddhartha English Boarding Secondary School</strong><p>Tilottama-4, Rupandehi, Nepal</p></div></div><div class="list-row"><div class="list-icon">🎯</div><div><strong>School motto</strong><p>Education for All Round Development</p></div></div></div></div>
+
+   <div class="page" id="teacherAI"><div class="page-heading"><div><span class="eyebrow">Teaching support</span><h2>Teacher AI assistant</h2><p>Draft lesson ideas, explanations, worksheets, homework and quizzes.</p></div><span class="tag pink">Draft only</span></div><div class="ai-panel"><div class="ai-intro"><div class="ai-mark">👩‍🏫</div><div><h3>Teaching assistant & question generator</h3><p>Describe the class, subject, topic, difficulty and number of questions. Review every result before using it.</p></div></div><label for="teacherAIPrompt">What should the assistant prepare?</label><textarea id="teacherAIPrompt" rows="4" maxlength="1200" placeholder="Example: Create 5 class 7 science MCQs about acids, bases and salts, with answers and short explanations."></textarea><div class="ai-actions"><button class="btn btn-pink" id="teacherAIButton" type="button">Generate draft</button><button class="btn btn-light" type="button" onclick="fillAIPrompt('teacherAIPrompt','Create a 10-question class 7 mathematics quiz on fractions. Include an answer key and short explanations.')">Generate quiz example</button><button class="btn btn-light" type="button" onclick="fillAIPrompt('teacherAIPrompt','Create a 30-minute lesson plan with learning objectives, explanation, class activity and a short exit ticket.')">Lesson plan example</button></div><div class="ai-output" id="teacherAIOutput" aria-live="polite"></div><p class="ai-note">Generated material is a draft. Check correctness, suitability and school curriculum alignment. Do not enter student names, marks linked to names, or confidential school information. Nothing is published automatically.</p></div></div>
+
+  </div>
+ </div>
+</section>
+<footer>© 2026 Siddhartha English Boarding Secondary School. All rights reserved. · Education for All Round Development · V11 · Firebase AI Logic prototype</footer>
+</main>
+<div id="toast" class="toast hidden" role="status"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, collection, addDoc, getDocs, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBPGLLWkZI-t2calvREkV9Ja1qjlle9hZA",
+ authDomain: "school-app-430bc.firebaseapp.com",
+ projectId: "school-app-430bc",
+ storageBucket: "school-app-430bc.firebasestorage.app",
+ messagingSenderId: "157006358185",
+ appId: "1:157006358185:web:8942d9f0cd93492d29ebb8",
+ measurementId: "G-BHHN7RBYT6"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+// Firebase AI Logic uses the existing Firebase app; do not initialize a second app.
+const ai = getAI(app, { backend: new GoogleAIBackend() });
+const geminiModel = getGenerativeModel(ai, { model: "gemini-4-hydrogen" });
+await setPersistence(auth, browserLocalPersistence);
+
+// ---------------- App state ----------------
+let currentStudent = null;
+let teacherData = null;
+let adminData = null;
+let currentProfile = null;
+let postsCache = {homework:[], notices:[]};
+const $ = id => document.getElementById(id);
+const safeText = value => String(value ?? "");
+
+// ---------------- Firebase AI Logic: role-aware, user-triggered requests ----------------
+let aiRequestTimes = [];
+function fillAIPrompt(id,value){const el=$(id);if(el){el.value=value;el.focus();}}
+window.fillAIPrompt=fillAIPrompt;
+function aiRoleInstructions(role){
+ if(role==="student")return "You are a kind school study tutor for a secondary-school student in Nepal. Explain concepts clearly in age-appropriate language, use short steps and examples, encourage learning rather than copying, and never ask for personal information.";
+ if(role==="teacher")return "You are a careful teaching assistant for a school teacher. Create accurate lesson ideas, worksheets, homework and quizzes. Include answer keys when requested. Make clear that drafts need teacher review. Do not request or expose student personal data.";
+ return "You are a school administration planning assistant. Help with database schemas, workflow design, privacy, access-control planning and aggregate reporting. Never ask for student-identifying information, credentials or private records. Do not claim to have queried the school's database.";
+}
+async function runPortalAI({role,promptId,outputId,buttonId,taskLabel}){
+ const input=$(promptId),output=$(outputId),button=$(buttonId);
+ if(!auth.currentUser||!currentProfile){showToast("Please sign in first.");return;}
+ const prompt=(input?.value||"").trim();
+ if(!prompt){showToast("Write a question or task first.");input?.focus();return;}
+ if(prompt.length>1200){showToast("Please keep your request under 1,200 characters.");return;}
+ const now=Date.now();aiRequestTimes=aiRequestTimes.filter(t=>now-t<60000);
+ if(aiRequestTimes.length>=6){showToast("Please wait a minute before sending more AI requests.");return;}
+ aiRequestTimes.push(now);
+ button.disabled=true;button.textContent="Thinking…";output.textContent="Generating a response. Please wait…";
+ const system=aiRoleInstructions(role);
+ const gradeHint=role==="student"?" Use explanations suitable for a class 7 learner unless the prompt specifies another level.":"";
+ try{
+  const fullPrompt=system+gradeHint+"\n\nTask type: "+taskLabel+"\nUser request:\n"+prompt+"\n\nImportant: Do not invent school records, student details, marks, or official policies. If information is missing, say so.";
+  const result=await geminiModel.generateContent(fullPrompt);
+  const answer=result?.response?.text?.()||"The AI service returned an empty response. Please try again.";
+  output.textContent=answer;
+ }catch(error){
+  console.error("Firebase AI Logic request failed:",error);
+  const message=String(error?.message||"");
+  if(/app.?check|attest|403|permission/i.test(message))output.textContent="Firebase AI Logic could not verify this app request. Check that Firebase AI Logic is enabled and App Check is configured for this web app. Do not disable App Check or share a debug token.";
+  else if(/quota|429|resource.?exhausted/i.test(message))output.textContent="The AI request limit has been reached. Wait a little and try again. Check your Firebase AI Logic usage and quota.";
+  else output.textContent="Could not get an AI response. Check your internet connection, Firebase AI Logic setup, supported model access and browser console for details.";
+ }finally{button.disabled=false;button.textContent=role==="student"?"Ask my tutor":role==="teacher"?"Generate draft":"Ask AI";}
+}
+
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ const target=$(id); if(target) target.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+window.showScreen=showScreen;
+function showToast(message){
+ const t=$("toast");t.textContent=message;t.classList.remove("hidden");
+ clearTimeout(window.portalToastTimer);window.portalToastTimer=setTimeout(()=>t.classList.add("hidden"),3000);
+}
+function setMessage(id,text,type="error"){
+ const el=$(id);el.className="message "+type;el.textContent=text;
+}
+function clearMessage(id){const el=$(id);el.className="message";el.textContent="";}
+function friendlyAuthError(error){
+ const code=error?.code||"";
+ if(code.includes("invalid-credential")||code.includes("wrong-password")||code.includes("user-not-found"))return "Email or password is incorrect.";
+ if(code.includes("invalid-email"))return "Please enter a valid email address.";
+ if(code.includes("too-many-requests"))return "Too many attempts. Please wait a little and try again.";
+ if(code.includes("network-request-failed"))return "Network problem. Check your internet connection and try again.";
+ if(code.includes("permission-denied"))return "Firebase blocked this request. Check the Firestore security rules.";
+ return error?.message || "Something went wrong. Please try again.";
+}
+function normalizeClasses(raw){
+ if(!Array.isArray(raw))return [];
+ return raw.map(item=>{
+  if(typeof item==="string"){
+   const m=item.trim().match(/^(?:class\s*)?(\d+)\s*[- ]?\s*(?:section\s*)?([A-Za-z])$/i);
+   return m?{className:m[1],section:m[2].toUpperCase(),isClassTeacher:false}:null;
+  }
+  if(item&&typeof item==="object")return {className:String(item.className??item.class??""),section:String(item.section??"").toUpperCase(),isClassTeacher:!!item.isClassTeacher};
+  return null;
+ }).filter(c=>c&&c.className&&c.section);
+}
+async function loadProfile(user){
+ const snap=await getDoc(doc(db,"users",user.uid));
+ if(!snap.exists())throw new Error("Your account is signed in, but its users/"+user.uid+" profile is missing in Firestore. Ask the administrator to add it.");
+ const data=snap.data();
+ const role=String(data.role||"").toLowerCase();
+ if(!["student","teacher","admin"].includes(role))throw new Error("This account has no valid portal role in Firestore.");
+ return {...data,uid:user.uid,role,email:user.email||data.email||""};
+}
+function profileClass(profile){return String(profile.className??profile.class??profile.grade??"").trim();}
+function profileSection(profile){return String(profile.section??"").trim().toUpperCase();}
+function displayStudent(profile){
+ currentStudent=profile;teacherData=null;adminData=null;
+ const name=profile.name||"Student",roll=profile.roll??profile.rollNumber??"—",grade=profileClass(profile)||"—",section=profileSection(profile)||"—";
+ $("helloName").textContent="Welcome, "+name+"!";
+ $("helloDetails").textContent="Roll No. "+roll+" · Class "+grade+(section!=="—"?" · Section "+section:"");
+ $("userChipName").textContent=name;$("userInitial").textContent=name.charAt(0).toUpperCase();
+ $("profileName").textContent=name;$("profileRoll").textContent=roll;$("profileClass").textContent=grade;$("profileSection").textContent=section;
+ renderStudentPosts();showScreen("studentPortal");openPage("home");
+}
+function displayTeacher(profile){
+ teacherData={...profile,classes:normalizeClasses(profile.classes)};currentStudent=null;adminData=null;
+ const name=profile.name||"Teacher",subject=profile.subject||"—";
+ const assigned=teacherData.classes.map(c=>"Class "+c.className+"-"+c.section).join(", ")||"No classes assigned";
+ $("teacherHello").textContent="Welcome, "+name;$("teacherDetails").textContent=subject+" · "+assigned;$("teacherChipName").textContent=name;
+ $("teacherProfileName").textContent=name;$("teacherProfileId").textContent=profile.uid;$("teacherProfileSubject").textContent=subject;
+ $("teacherProfileClass").textContent=assigned;$("teacherProfileClassTeacher").textContent=teacherData.classes.some(c=>c.isClassTeacher)?"Yes":"No";
+ $("teacherProfileName2").textContent=name;$("teacherProfileSubject2").textContent=subject;$("teacherProfileClass2").textContent=assigned;
+ $("teacherProfileClassTeacher2").textContent=teacherData.classes.some(c=>c.isClassTeacher)?"Yes":"No";
+ const count=document.querySelector('#teacherHome .stats .stat strong');if(count)count.textContent=String(teacherData.classes.length).padStart(2,"0");
+ populateTeacherClassSelectors();loadTeacherPosts().then(()=>{renderTeacherPosts();showScreen("teacherPortal");openTeacherPage("teacherHome");}).catch(e=>showToast(friendlyAuthError(e)));
+}
+function displayAdmin(profile){adminData=profile;teacherData=null;currentStudent=null;$("adminWelcome").textContent="Welcome, "+(profile.name||"Administrator");showScreen("adminPortal");}
+function openAdminPage(id,button){document.querySelectorAll("#adminPortal .admin-content .page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll(".admin-side nav button").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+window.openAdminPage=openAdminPage;
+
+async function signInForRole(formId,emailId,passwordId,messageId,expectedRole){
+ const form=$(formId);form.addEventListener("submit",async e=>{
+  e.preventDefault();clearMessage(messageId);
+  const email=$(emailId).value.trim(),password=$(passwordId).value;
+  const submit=form.querySelector('button[type="submit"]');submit.disabled=true;submit.textContent="Signing in…";
+  try{
+   const credential=await signInWithEmailAndPassword(auth,email,password);
+   const profile=await loadProfile(credential.user);
+   if(profile.role!==expectedRole){await signOut(auth);throw new Error("This account is registered as "+profile.role+", not "+expectedRole+". Choose the correct login type.");}
+   currentProfile=profile;
+   if(expectedRole==="student")await loadStudentPosts().then(displayStudent);
+   else if(expectedRole==="teacher")displayTeacher(profile);
+   else displayAdmin(profile);
+   form.reset();
+  }catch(error){setMessage(messageId,friendlyAuthError(error));}
+  finally{submit.disabled=false;submit.textContent=expectedRole==="teacher"?"Sign in →":"Sign in →";}
+ });
+}
+signInForRole("studentForm","studentEmail","studentPassword","loginMessage","student");
+signInForRole("teacherForm","teacherEmail","teacherPassword","teacherMessage","teacher");
+signInForRole("adminForm","adminEmail","adminPassword","adminMessage","admin");
+$("studentAIButton").addEventListener("click",()=>runPortalAI({role:"student",promptId:"studentAIPrompt",outputId:"studentAIOutput",buttonId:"studentAIButton",taskLabel:"study explanation or practice"}));
+$("teacherAIButton").addEventListener("click",()=>runPortalAI({role:"teacher",promptId:"teacherAIPrompt",outputId:"teacherAIOutput",buttonId:"teacherAIButton",taskLabel:"teaching material draft"}));
+$("adminAIButton").addEventListener("click",()=>runPortalAI({role:"admin",promptId:"adminAIPrompt",outputId:"adminAIOutput",buttonId:"adminAIButton",taskLabel:"school administration planning"}));
+
+
+// ---------------- Firestore posts ----------------
+function postCollection(){return collection(db,"posts");}
+async function fetchPostsForStudent(profile){
+ const grade=profileClass(profile),section=profileSection(profile);
+ if(!grade||!section)return {homework:[],notices:[]};
+ const [hwSnap,noticeSnap,schoolNoticeSnap]=await Promise.all([
+  getDocs(query(postCollection(),where("type","==","homework"),where("targetClass","==",grade),where("targetSection","==",section))),
+  getDocs(query(postCollection(),where("type","==","notice"),where("targetClass","==",grade),where("targetSection","==",section))),
+  getDocs(query(postCollection(),where("type","==","notice"),where("targetClass","==","ALL"),where("targetSection","==","ALL")))
+ ]);
+ const classNotices=noticeSnap.docs.map(d=>({id:d.id,...d.data()}));
+ const schoolNotices=schoolNoticeSnap.docs.map(d=>({id:d.id,...d.data()}));
+ const uniqueNotices=new Map([...classNotices,...schoolNotices].map(post=>[post.id,post]));
+ return {homework:hwSnap.docs.map(d=>({id:d.id,...d.data()})),notices:[...uniqueNotices.values()]};
+}
+async function loadStudentPosts(){
+ try{postsCache=await fetchPostsForStudent(currentProfile);}
+ catch(error){console.error(error);postsCache={homework:[],notices:[]};showToast("Could not load class posts. Check Firestore rules.");}
+}
+async function loadTeacherPosts(){
+ const uid=teacherData?.uid;if(!uid)return;
+ const snap=await getDocs(query(postCollection(),where("createdBy","==",uid)));
+ const all=snap.docs.map(d=>({id:d.id,...d.data()}));
+ postsCache={homework:all.filter(p=>p.type==="homework"),notices:all.filter(p=>p.type==="notice")};
+}
+function teacherCanPostTo(className,section){return !!teacherData&&teacherData.classes.some(c=>c.className===String(className)&&c.section===String(section).toUpperCase());}
+function populateTeacherClassSelectors(){
+ if(!teacherData)return;
+ ["noticeTarget","homeworkTarget"].forEach(id=>{
+  const select=$(id);if(!select)return;select.replaceChildren();
+  const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Choose a class";select.append(placeholder);
+  teacherData.classes.forEach(c=>{const option=document.createElement("option");option.value=c.className+"|"+c.section;option.textContent="Class "+c.className+" - Section "+c.section;select.append(option);});
+ });
+}
+function makePostCard(icon,title,body,meta){
+ const row=document.createElement("div");row.className="list-row";const symbol=document.createElement("div");symbol.className="list-icon";symbol.textContent=icon;
+ const content=document.createElement("div"),heading=document.createElement("strong"),paragraph=document.createElement("p"),tag=document.createElement("span");
+ heading.textContent=safeText(title);paragraph.textContent=safeText(body);tag.className="tag";tag.textContent=safeText(meta);content.append(heading,paragraph,tag);row.append(symbol,content);return row;
+}
+function renderStudentPosts(){
+ const noticeBox=$("publishedNotices"),dashboardBox=$("dashboardPublishedNotices"),homeworkBox=$("publishedHomework");
+ if(!noticeBox||!homeworkBox||!dashboardBox)return;
+ noticeBox.replaceChildren();homeworkBox.replaceChildren();dashboardBox.replaceChildren();if(!currentStudent)return;
+ const notices=postsCache.notices||[],homework=postsCache.homework||[];
+ [...notices].reverse().forEach(p=>noticeBox.append(makePostCard("📢",p.title,p.message,"From "+(p.teacher||"Teacher")+" · "+(p.dateLabel||"School notice"))));
+ [...notices].slice(-2).reverse().forEach(p=>dashboardBox.append(makePostCard("📢",p.title,p.message,"From "+(p.teacher||"Teacher"))));
+ [...homework].reverse().forEach(p=>homeworkBox.append(makePostCard("📘",p.title,p.instructions,(p.subject||"Homework")+" · "+(p.dueDate?"Due "+p.dueDate:"No due date"))));
+ if(!notices.length){noticeBox.append(makePostCard("📢","No new teacher notices","New notices for your class will appear here.","Updates"));dashboardBox.append(makePostCard("📢","No new teacher notices","New notices for your class will appear here.","Updates"));}
+ if(!homework.length)homeworkBox.append(makePostCard("📚","No newly published homework","Teacher-published homework for your class will appear here.","Updates"));
+}
+async function publishPost(type,payload){
+ if(!teacherData)throw new Error("Please sign in as a teacher first.");
+ const {className,section}=payload;
+ if(!teacherCanPostTo(className,section))throw new Error("You can publish only to your assigned classes.");
+ await addDoc(postCollection(),{...payload,type,teacher:teacherData.name||"Teacher",subject:teacherData.subject||"",createdBy:teacherData.uid,createdAt:serverTimestamp(),dateLabel:new Date().toLocaleDateString()});
+ await loadTeacherPosts();renderTeacherPosts();
+}
+$("homeworkForm").addEventListener("submit",async e=>{
+ e.preventDefault();const target=$("homeworkTarget").value.split("|");const title=$("homeworkTitle").value.trim(),instructions=$("homeworkInstructions").value.trim();
+ try{if(!target[0]||!title||!instructions)throw new Error("Complete the title, instructions and class.");await publishPost("homework",{title,instructions,dueDate:$("homeworkDue").value,targetClass:target[0],targetSection:target[1]});$("homeworkForm").reset();showToast("Homework published to Class "+target[0]+"-"+target[1]+".");}
+ catch(error){showToast(friendlyAuthError(error));}
+});
+$("noticeForm").addEventListener("submit",async e=>{
+ e.preventDefault();const target=$("noticeTarget").value.split("|");const title=$("noticeTitle").value.trim(),message=$("noticeMessage").value.trim();
+ try{if(!target[0]||!title||!message)throw new Error("Complete the title, details and class.");await publishPost("notice",{title,message,targetClass:target[0],targetSection:target[1]});$("noticeForm").reset();showToast("Notice published to Class "+target[0]+"-"+target[1]+".");}
+ catch(error){showToast(friendlyAuthError(error));}
+});
+$("adminBroadcastForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const title=$("adminBroadcastTitle").value.trim(),message=$("adminBroadcastMessage").value.trim();
+ const button=$("adminBroadcastButton"),status=$("adminBroadcastStatus");
+ status.textContent="";
+ if(!adminData||!auth.currentUser||currentProfile?.role!=="admin") { status.textContent="Administrator sign-in is required."; return; }
+ if(!title||!message) { status.textContent="Enter both a title and notice details."; return; }
+ button.disabled=true;button.textContent="Publishing…";
+ try{
+  await addDoc(postCollection(),{type:"notice",title,message,targetClass:"ALL",targetSection:"ALL",audience:"all",teacher:adminData.name||"School Administration",subject:"Official school notice",createdBy:auth.currentUser.uid,createdAt:serverTimestamp(),dateLabel:new Date().toLocaleDateString()});
+  $("adminBroadcastForm").reset();status.textContent="School-wide notice published. It will appear when students refresh or sign in again.";
+ }catch(error){console.error("School-wide notice publish failed:",error);status.textContent=friendlyAuthError(error)+" If permission is denied, check the Firestore rule allowing only admins to create school-wide notices.";}
+ finally{button.disabled=false;button.textContent="Publish to all classes";}
+});
+
+function renderTeacherPosts(){
+ const hwBox=$("teacherPublishedHomework"),noticeBox=$("teacherPublishedNotices");if(!hwBox||!noticeBox)return;hwBox.replaceChildren();noticeBox.replaceChildren();
+ (postsCache.homework||[]).slice().reverse().forEach(p=>hwBox.append(makePostCard("📘",p.title,p.instructions,"Class "+p.targetClass+"-"+p.targetSection+" · "+(p.dueDate?"Due "+p.dueDate:"No due date"))));
+ (postsCache.notices||[]).slice().reverse().forEach(p=>noticeBox.append(makePostCard("📢",p.title,p.message,"Class "+p.targetClass+"-"+p.targetSection)));
+ if(!(postsCache.homework||[]).length)hwBox.append(makePostCard("📚","No homework published yet","Your published homework will be listed here.","Homework"));
+ if(!(postsCache.notices||[]).length)noticeBox.append(makePostCard("📢","No notices published yet","Your published notices will be listed here.","Notices"));
+}
+
+// ---------------- Navigation and UI actions ----------------
+function openPage(name){
+ document.querySelectorAll("#studentPortal .page").forEach(p=>p.classList.remove("active"));const page=$("page-"+name);if(page)page.classList.add("active");
+ document.querySelectorAll("#studentPortal .nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ if(name==="notices"||name==="homework")renderStudentPosts();window.scrollTo({top:0,behavior:"smooth"});
+}
+window.openPage=openPage;
+document.querySelectorAll("#studentPortal [data-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
+function openTeacherPage(id){
+ document.querySelectorAll("#teacherPortal .page").forEach(p=>p.classList.remove("active"));const page=$(id);if(page)page.classList.add("active");
+ document.querySelectorAll("#teacherPortal [data-teacher-page]").forEach(b=>b.classList.toggle("active",b.dataset.teacherPage===id));if(id==="teacherPublished")renderTeacherPosts();window.scrollTo({top:0,behavior:"smooth"});
+}
+window.openTeacherPage=openTeacherPage;
+document.querySelectorAll("#teacherPortal [data-teacher-page]").forEach(b=>b.addEventListener("click",()=>openTeacherPage(b.dataset.teacherPage)));
+$("portalSearch").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const q=e.target.value.trim().toLowerCase();const pages=[["notices","notices"],["homework","homework"],["timetable","timetable"],["attendance","attendance"],["results","results"],["calendar","calendar"],["school info","schoolinfo"],["profile","profile"],["ai tutor","ai"],["tutor","ai"]];const found=pages.find(([term])=>term.includes(q)||q.includes(term));if(found)openPage(found[1]);else showToast(q?"No matching section found.":"Type a section name to search.");});
+const teacherSearch=$("teacherSearch");if(teacherSearch)teacherSearch.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const q=e.target.value.trim().toLowerCase();const pages=[["overview","teacherHome"],["dashboard","teacherHome"],["notice","teacherNotices"],["homework","teacherHomework"],["assignment","teacherHomework"],["published","teacherPublished"],["posts","teacherPublished"],["class","teacherClasses"],["timetable","teacherTimetable"],["schedule","teacherTimetable"],["profile","teacherProfile"],["ai","teacherAI"],["assistant","teacherAI"],["school info","teacherSchoolInfo"]];const found=pages.find(([term])=>term.includes(q)||q.includes(term));if(found)openTeacherPage(found[1]);else showToast(q?"No matching teacher section found.":"Type a section name to search.");});
+function closeLogoutConfirmation(){const box=$("logoutConfirmBackdrop");if(box)box.remove();}
+async function finishLogout(role){
+ closeLogoutConfirmation();try{await signOut(auth);}catch(error){showToast(friendlyAuthError(error));return;}
+ currentStudent=null;teacherData=null;adminData=null;currentProfile=null;postsCache={homework:[],notices:[]};
+ ["studentForm","teacherForm","adminForm"].forEach(id=>$(id)?.reset());["loginMessage","teacherMessage","adminMessage"].forEach(clearMessage);showScreen("welcome");
+}
+function askLogoutConfirmation(role){
+ closeLogoutConfirmation();const backdrop=document.createElement("div");backdrop.id="logoutConfirmBackdrop";backdrop.className="dummy-modal-backdrop";backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeLogoutConfirmation();});
+ const modal=document.createElement("div");modal.className="dummy-modal";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-labelledby","logoutConfirmTitle");
+ const head=document.createElement("div");head.className="dummy-modal-head";const title=document.createElement("h3");title.id="logoutConfirmTitle";title.textContent="Confirm logout";head.append(title);
+ const message=document.createElement("p");message.className="logout-question";message.textContent="Do you want to log out of your "+role+" account?";
+ const actions=document.createElement("div");actions.className="logout-actions";const cancel=document.createElement("button");cancel.type="button";cancel.className="logout-cancel";cancel.textContent="Cancel";cancel.addEventListener("click",closeLogoutConfirmation);
+ const confirm=document.createElement("button");confirm.type="button";confirm.className="logout-confirm";confirm.textContent="Yes, log out";confirm.addEventListener("click",()=>finishLogout(role));actions.append(cancel,confirm);modal.append(head,message,actions);backdrop.append(modal);document.body.append(backdrop);cancel.focus();
+}
+function logout(){if(currentStudent)askLogoutConfirmation("student");}function teacherLogout(){if(teacherData)askLogoutConfirmation("teacher");}function adminLogout(){if(adminData)askLogoutConfirmation("administrator");}
+window.logout=logout;window.teacherLogout=teacherLogout;window.adminLogout=adminLogout;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("logoutConfirmBackdrop"))closeLogoutConfirmation();});
+
+// Dashboard cards and extra actions
+(function addDashboardInteractions(){
+ const studentStats=document.querySelectorAll("#studentPortal #page-home .stats .stat");["profile","profile","attendance","homework"].forEach((target,i)=>{const card=studentStats[i];if(!card)return;card.dataset.go=target;card.setAttribute("role","button");card.setAttribute("tabindex","0");card.addEventListener("click",()=>openPage(target));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPage(target);}});});
+ const teacherStats=document.querySelectorAll("#teacherPortal #teacherHome .stats .stat");["teacherClasses","teacherPublished","teacherPublished","teacherProfile"].forEach((target,i)=>{const card=teacherStats[i];if(!card)return;card.dataset.go=target;card.setAttribute("role","button");card.setAttribute("tabindex","0");card.addEventListener("click",()=>openTeacherPage(target));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openTeacherPage(target);}});});
+ function closeModal(){document.querySelector(".dummy-modal-backdrop:not(#logoutConfirmBackdrop)")?.remove();}
+ function showNotifications(){closeModal();const backdrop=document.createElement("div");backdrop.className="dummy-modal-backdrop";backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeModal();});const modal=document.createElement("div");modal.className="dummy-modal";const head=document.createElement("div");head.className="dummy-modal-head";const title=document.createElement("h3");title.textContent="Notifications";const close=document.createElement("button");close.className="dummy-modal-close";close.type="button";close.textContent="Close";close.addEventListener("click",closeModal);head.append(title,close);modal.append(head);const posts=postsCache.notices.slice(-5).reverse();if(posts.length)posts.forEach(p=>modal.append(makePostCard("📢",p.title,p.message,p.dateLabel||"School notice")));else{const empty=document.createElement("p");empty.className="dummy-modal-empty";empty.textContent="You're all caught up. New class notices will appear here.";modal.append(empty);}backdrop.append(modal);document.body.append(backdrop);close.focus();}
+ document.querySelectorAll('[data-action="notifications"]').forEach(b=>b.addEventListener("click",showNotifications));
+ document.querySelectorAll('[data-action="student-profile"]').forEach(b=>b.addEventListener("click",()=>openPage("profile")));
+ document.querySelectorAll('[data-action="teacher-profile"]').forEach(b=>b.addEventListener("click",()=>openTeacherPage("teacherProfile")));
+ document.querySelectorAll('[data-action="print"]').forEach(b=>b.addEventListener("click",()=>window.print()));document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+})();
+
+// Restore a Firebase session after a browser/tab is reopened. Local persistence is intentional.
+onAuthStateChanged(auth,async user=>{
+ if(!user)return;
+ try{
+  const profile=await loadProfile(user);currentProfile=profile;
+  if(profile.role==="student"){await loadStudentPosts();displayStudent(profile);}
+  else if(profile.role==="teacher")displayTeacher(profile);
+  else displayAdmin(profile);
+ }catch(error){console.error("Session restore failed",error);showToast(friendlyAuthError(error));}
+});
+
+// Image fallback for the school logo.
+document.querySelectorAll('img[src*="siddhartha-logo"]').forEach(img=>img.addEventListener("error",()=>{if(img.dataset.fallbackApplied)return;img.dataset.fallbackApplied="1";const fallback=document.createElement("span");fallback.className="logo-fallback";fallback.textContent="SEBS";fallback.setAttribute("aria-label","Siddhartha School logo");img.insertAdjacentElement("afterend",fallback);img.hidden=true;},{once:true}));
+</script>
+</body>
+</html>
